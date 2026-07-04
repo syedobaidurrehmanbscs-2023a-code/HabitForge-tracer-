@@ -1,0 +1,138 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="theme-color" content="#020617">
+    <meta name="description" content="Autonomous Behavioral Intelligence Suite for adaptive habit intelligence, daily performance coaching, and secure personal analytics.">
+    <meta name="author" content="Syed Obaid Ur Rehman">
+    <meta name="keywords" content="habit intelligence, behavioral analytics, ai coaching, productivity dashboard, autonomous habits">
+    <meta name="robots" content="index, follow">
+    <meta property="og:title" content="Autonomous Behavioral Intelligence Suite">
+    <meta property="og:description" content="Adaptive habit intelligence with climate-aware coaching and secure data portability.">
+    <meta property="og:type" content="website">
+    <link rel="manifest" href="manifest.json">
+    <link rel="stylesheet" href="css/style.css">
+    <title>Autonomous Behavioral Intelligence Suite</title>
+</head>
+<body>
+    <main class="app-shell" role="main">
+        <header class="intelligence-header" role="banner">
+            <div class="coach-identity">
+                <div class="coach-avatar" aria-hidden="true">
+                    <span class="avatar-core">AI</span>
+                    <span class="avatar-aura"></span>
+                </div>
+                <div class="coach-copy">
+                    <p class="eyebrow">Smart AI Coach Header Section</p>
+                    <h1>Autonomous Behavioral Intelligence Suite</h1>
+                    <p class="coach-subtitle">Climate-aware habit orchestration with immersive coaching intelligence.</p>
+                </div>
+            </div>
+            <div class="coach-speech">
+                <div class="speech-bubble" id="coach-dynamic-feedback">Initializing adaptive behavioral profile...</div>
+            </div>
+        </header>
+
+        <section class="environment-ribbon" aria-label="Environmental intelligence ribbon">
+            <div class="env-pill">
+                <span>Weather</span>
+                <strong id="env-weather">Calibrating...</strong>
+            </div>
+            <div class="env-pill">
+                <span>Forecast</span>
+                <strong id="env-forecast">Adaptive pattern</strong>
+            </div>
+            <div class="env-pill grace-pill">
+                <span>Grace tokens</span>
+                <strong id="grace-tokens-display">3</strong>
+            </div>
+        </section>
+
+        <section class="dashboard-grid">
+            <div class="dashboard-column">
+                <article class="panel-card">
+                    <div class="panel-card-header">
+                        <p class="eyebrow">AI command console</p>
+                        <h2>Natural language planning</h2>
+                    </div>
+                    <label class="field-stack" for="ai-nlp-input">
+                        <span>Intent input</span>
+                        <textarea id="ai-nlp-input" rows="5" placeholder="Describe the next adaptive routine. Example: I want to exercise and study more this week."></textarea>
+                    </label>
+                    <button id="ai-generate-btn" class="primary-btn" type="button">Generate Adaptive Plan</button>
+                </article>
+
+                <article class="panel-card">
+                    <div class="panel-card-header">
+                        <p class="eyebrow">Device synchronization</p>
+                        <h2>Hardware biometric sync</h2>
+                    </div>
+                    <p class="muted">Status: <span id="sync-status-text">Awaiting sync handshake</span></p>
+                    <button id="biometric-sync-btn" class="secondary-btn" type="button">Synchronize Wearables</button>
+                </article>
+
+                <article class="panel-card">
+                    <div class="panel-card-header">
+                        <p class="eyebrow">Shared space</p>
+                        <h2>Household mode selector</h2>
+                    </div>
+                    <label class="field-stack" for="dashboard-mode-selector">
+                        <span>Operating mode</span>
+                        <select id="dashboard-mode-selector">
+                            <option value="Focus">Focus</option>
+                            <option value="Family">Family</option>
+                            <option value="Recovery">Recovery</option>
+                        </select>
+                    </label>
+                </article>
+
+                <article class="panel-card portability-card">
+                    <div class="panel-card-header">
+                        <p class="eyebrow">Data portability</p>
+                        <h2>Secure export & import</h2>
+                    </div>
+                    <button id="export-json-btn" class="primary-btn" type="button">Export Secure Dataset</button>
+                    <label class="file-import" for="import-json-file">
+                        <span>Import Secure JSON</span>
+                        <input id="import-json-file" type="file" accept="application/json">
+                    </label>
+                </article>
+            </div>
+
+            <div class="dashboard-column">
+                <article class="panel-card analytics-card">
+                    <div class="panel-card-header">
+                        <p class="eyebrow">Analytics</p>
+                        <h2>Autonomous progress heartbeat</h2>
+                    </div>
+                    <div class="progress-display">
+                        <strong id="progress-text-pct">0%</strong>
+                        <div class="progress-shell">
+                            <div id="progress-bar-fill" class="progress-fill"></div>
+                        </div>
+                    </div>
+                    <div id="heatmap-grid" class="heatmap-container" role="grid" aria-label="30-day contribution heatmap"></div>
+                </article>
+
+                <article class="panel-card tasks-card">
+                    <div class="panel-card-header">
+                        <p class="eyebrow">Active system tasks</p>
+                        <h2>Mission control queue</h2>
+                    </div>
+                    <div id="filter-navigation-bar" class="filter-navigation-bar" role="navigation" aria-label="Task filters"></div>
+                    <ul id="render-target-list" class="render-target-list" aria-live="polite"></ul>
+                </article>
+            </div>
+        </section>
+
+        <footer class="syllabus-signature">
+            Project Framework Developed under Course Syllabus Spec: Web Engineering | Architect Profile: Syed Obaid Ur Rehman | Submitted to: Sir Abdul Basit
+        </footer>
+    </main>
+
+    <script src="js/storage.js" defer></script>
+    <script src="js/app.js" defer></script>
+</body>
+</html>
