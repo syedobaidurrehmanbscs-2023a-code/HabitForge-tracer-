@@ -45,7 +45,10 @@
                 <strong id="env-forecast">Adaptive pattern</strong>
             </div>
             <div class="env-pill grace-pill">
-                <span>Grace tokens</span>
+                <div class="grace-token-header">
+                    <span>Grace tokens</span>
+                    <button id="use-grace-token-btn" class="secondary-btn use-grace-token-btn" type="button">Use Grace Token</button>
+                </div>
                 <strong id="grace-tokens-display">3</strong>
             </div>
         </section>
@@ -62,6 +65,88 @@
                         <textarea id="ai-nlp-input" rows="5" placeholder="Describe the next adaptive routine. Example: I want to exercise and study more this week."></textarea>
                     </label>
                     <button id="ai-generate-btn" class="primary-btn" type="button">Generate Adaptive Plan</button>
+                    <div class="preset-bar" role="toolbar" aria-label="Quick student habit presets">
+                        <button type="button" class="preset-chip" data-preset="new-challenge">🎯 New Challenge Goal</button>
+                        <button type="button" class="preset-chip" data-preset="daily-prayers">🕌 5 Daily Prayers</button>
+                        <button type="button" class="preset-chip" data-preset="gym-routine">🏋️ Gym Routine</button>
+                        <button type="button" class="preset-chip" data-preset="study-session">📚 Study Session</button>
+                    </div>
+                    <div class="manual-habit-panel">
+                        <div class="panel-card-header">
+                            <p class="eyebrow">Custom habit builder</p>
+                            <h2>Add Custom Habit</h2>
+                        </div>
+                        <label class="field-stack" for="custom-habit-title">
+                            <span>Habit title</span>
+                            <input id="custom-habit-title" type="text" placeholder="Enter habit name" />
+                        </label>
+                        <label class="field-stack" for="custom-habit-category">
+                            <span>Category</span>
+                            <select id="custom-habit-category">
+                                <option value="Health">Health</option>
+                                <option value="Engineering">Engineering</option>
+                                <option value="Learning">Learning</option>
+                                <option value="Mind">Mind</option>
+                            </select>
+                        </label>
+                        <label class="field-stack" for="custom-habit-deadline">
+                            <span>Target deadline (optional)</span>
+                            <input id="custom-habit-deadline" type="date" />
+                        </label>
+                        <label class="field-stack" for="custom-habit-priority">
+                            <span>Priority</span>
+                            <select id="custom-habit-priority">
+                                <option value="Low">Low</option>
+                                <option value="Balanced" selected>Balanced</option>
+                                <option value="High">High</option>
+                            </select>
+                        </label>
+                        <label class="field-stack" for="custom-habit-frequency">
+                            <span>Daily frequency</span>
+                            <input id="custom-habit-frequency" type="number" min="1" step="1" value="1" />
+                        </label>
+                        <button id="add-custom-habit-btn" class="secondary-btn" type="button">Add Custom Habit</button>
+                    </div>
+
+                    <div class="panel-card-header">
+                        <p class="eyebrow">Target challenge</p>
+                        <h2>Create Target Challenge</h2>
+                    </div>
+                    <label class="field-stack" for="challenge-name">
+                        <span>Challenge name</span>
+                        <input id="challenge-name" type="text" placeholder="e.g., Web Engineering Mastery" />
+                    </label>
+                    <label class="field-stack" for="challenge-duration">
+                        <span>Duration (days)</span>
+                        <input id="challenge-duration" type="number" min="1" step="1" value="30" />
+                    </label>
+                    <label class="field-stack" for="challenge-start-date">
+                        <span>Start date</span>
+                        <input id="challenge-start-date" type="date" />
+                    </label>
+                    <label class="field-stack" for="challenge-habits">
+                        <span>Selected habits (comma-separated names)</span>
+                        <input id="challenge-habits" type="text" placeholder="Enter habit names separated by commas or leave blank to choose later" />
+                    </label>
+                    <button id="create-challenge-btn" class="primary-btn" type="button">Create Target Challenge</button>
+
+                    <div id="active-challenge-widget" class="active-challenge-widget" aria-live="polite"></div>
+                </article>
+
+                <article class="panel-card pomodoro-card">
+                    <div class="panel-card-header">
+                        <p class="eyebrow">Focus session</p>
+                        <h2>25-Minute Focus Session</h2>
+                    </div>
+                    <div class="pomodoro-display">
+                        <strong id="pomodoro-time-display">25:00</strong>
+                        <p class="muted">Stay focused. Finish a session to earn +25 XP.</p>
+                    </div>
+                    <div class="pomodoro-controls">
+                        <button id="pomodoro-start-btn" class="primary-btn" type="button">Start</button>
+                        <button id="pomodoro-pause-btn" class="secondary-btn" type="button">Pause</button>
+                        <button id="pomodoro-reset-btn" class="secondary-btn" type="button">Reset</button>
+                    </div>
                 </article>
 
                 <article class="panel-card">
@@ -113,6 +198,10 @@
                             <div id="progress-bar-fill" class="progress-fill"></div>
                         </div>
                     </div>
+                    <div class="study-analytics">
+                        <strong>Weekly focus</strong>
+                        <span id="weekly-focus-text">0h 0m</span>
+                    </div>
                     <div id="heatmap-grid" class="heatmap-container" role="grid" aria-label="30-day contribution heatmap"></div>
                 </article>
 
@@ -121,14 +210,20 @@
                         <p class="eyebrow">Active system tasks</p>
                         <h2>Mission control queue</h2>
                     </div>
-                    <div id="filter-navigation-bar" class="filter-navigation-bar" role="navigation" aria-label="Task filters"></div>
+                    <div class="task-toolbar">
+                        <label class="search-stack" for="habit-search-input">
+                            <span>Search habits</span>
+                            <input id="habit-search-input" type="search" placeholder="Filter habits by title or category" />
+                        </label>
+                    </div>
+                    <div id="filter-navigation-bar" class="filter-navigation-bar" role="navigation" aria-label="Category filters"></div>
                     <ul id="render-target-list" class="render-target-list" aria-live="polite"></ul>
                 </article>
             </div>
         </section>
 
         <footer class="syllabus-signature">
-            Project Framework Developed under Course Syllabus Spec: Web Engineering | Architect Profile: Syed Obaid Ur Rehman | Submitted to: Sir Abdul Basit
+            Syed Obaid Ur Rehman
         </footer>
     </main>
 
